@@ -5,18 +5,20 @@
 
 class CameraSensor : public Sensor {
 public:
-    CameraSensor(int id) : Sensor(id, "CameraSensor", "Camera", "FPS") {}
+    CameraSensor(int id)
+        : Sensor(id, "CameraSensor", "Camera", "FPS") {}
 
     double readData() override {
         lastReading = randomDouble(15, 60);
-        if (lastReading < 20) status = SensorStatus::WARNING;
-        else status = SensorStatus::OK;
+        if (lastReading < 20)
+            status = SensorStatus::WARNING;
+        else
+            status = SensorStatus::OK;
         return lastReading;
     }
 
     void calibrate() override {
-        lastReading = 30;
-        std::cout << "[Calibration] Camera FPS reset.\n";
+        std::cout << "Calibrating camera sensor...\n";
     }
 };
 

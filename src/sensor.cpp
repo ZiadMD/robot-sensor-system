@@ -1,10 +1,11 @@
-#include "sensor.h"
+#include "../include/sensor.h"
+
 #include <iostream>
 #include <random>
 
 void Sensor::printInfo() const {
     std::cout << "[" << type << "] Id = " << id
-                <<" | last Reading =" << lasrReading
+                <<" | last Reading =" << lastReading
                 <<" " << unit << std::endl;
 }
 
