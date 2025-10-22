@@ -3,41 +3,49 @@
 
 #include <iostream>
 #include <string>
-#include <random>
 
-enum class sensorState { OK, WARNING, ERROR };
+// 1. تعريف Enum لحالة المستشعر
+enum class SensorStatus { OK, WARNING, ERROR };
 
 class Sensor {
-
 protected:
-
-    int id;
-    std ::string name, type, unit;
-    double lastReading;
-    sensorState state;
-    bool faulty;
+    // 2. المتغيرات المحمية (Protected Attributes)
+    int id_;
+    std::string name_;
+    std::string type_; // مثل "Temperature", "Lidar"
+    std::string unit_; // مثل "C", "m", "FPS"
+    double lastReading_;
+    SensorStatus status_;
+    bool isFaulty_; // لمحاكاة الفشل
 
 public:
-    Sensor(int id, std::string &name, std::string &type, std::string &unit)
-        : id(id), name(name), type(type), unit(unit), lastReading(0.0), state(sensorState::OK), faulty(false) {}
+    // المُنشئ (Constructor)
+    Sensor(int id, const std::string& name, const std::string& type, const std::string& unit);
 
+    // المُدمّر الافتراضي (Virtual Destructor) - ضروري لإدارة الذاكرة والتعدد الشكلي
     virtual ~Sensor() = default;
 
-    virtual double readValue() = 0;
-    virtual void callibrate() = 0;
+    // 3. الدوال الافتراضية النقية (Pure Virtual Methods) - يجب تطبيقها في الفئات المشتقة
+    virtual double readData() = 0;
+    virtual void calibrate() = 0;
 
-    void setFaulty(bool f) { faulty = f; }
-    bool isFaulty() const { return faulty; }
-
-    double getLastReading() const { return lastReading; }
-    std::string getType() const { return type; }
-    int getId() const { return id; }
-
+    // 4. دالة افتراضية (Virtual Method) - يمكن للفئات المشتقة تجاوزها
     virtual void printInfo() const;
 
-protected:
-    double randomReading(double min, double max) const;
+    // 5. دالة محاكاة الفشل (Set Faulty)
+    void setFaulty(bool fault) { isFaulty_ = fault; }
 
+    // دوال Getter للوصول للقراءات والحالة
+    int getId() const { return id_; }
+    std::string getName() const { return name_; }
+    std::string getType() const { return type_; }
+    double getLastReading() const { return lastReading_; }
+    SensorStatus getStatus() const { return status_; }
+    bool isFaulty() const { return isFaulty_; }
+    
+    
+    // دالة مُساعدة لتحويل الحالة إلى نص (مفيدة للطباعة)
+    std::string statusToString() const;
 };
 
-#endif
+#endif // SENSOR_H
